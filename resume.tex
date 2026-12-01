@@ -1,5 +1,5 @@
-% Resume tailored for: Dista Technologies, Test Engineer (QA Tester), Pune
-% Build: pdflatex resume_dista_test_engineer.tex   (run once; no bibliography or references)
+% Resume tailored for: Capital One UK, Data Scientist - Model Developer / Statistician (Underwriting), Nottingham (hybrid)
+% Build: pdflatex resume_capital_one_data_scientist.tex   (run once; no bibliography or references)
 %
 % ATS notes:
 %  - single column, standard section names, no icons, no text boxes; the only table is the
@@ -18,7 +18,7 @@
 \usepackage[lining]{XCharter}
 \usepackage[protrusion=true,expansion=true]{microtype}
 
-\usepackage[left=1.5cm,right=1.5cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage[left=1.1cm,right=1.1cm,top=0.9cm,bottom=1.0cm,footskip=0.45cm]{geometry}
 \usepackage[dvipsnames]{xcolor}
 \definecolor{accent}{HTML}{1F3A5F}   % dark navy: headings
 \definecolor{linkblue}{HTML}{0B5CAD} % links
@@ -30,20 +30,19 @@
   colorlinks=true, urlcolor=linkblue, linkcolor=linkblue,
   pdftitle={Danish Shakeel Mohammad - Resume},
   pdfauthor={Danish Shakeel Mohammad},
-  pdfsubject={Test Engineer / QA Tester},
-  pdfkeywords={QA, Selenium, functional testing, Postman, API testing, JUnit, Agile, Scrum, software testing, manual testing, automated testing, test cases, test plans, regression testing, defect reporting, bug tracking, Jira, root cause analysis, troubleshooting, post-release testing, pytest, CI, GitHub Actions, Python, Java, SQL, Linux}
+  pdfsubject={Data Scientist - Model Developer / Statistician},
+  pdfkeywords={Data Scientist, Statistician, Model Developer, probability, statistics, machine learning, feature extraction, feature generation, categorisation, segmentation, large data sets, Python, SQL, pandas, scikit-learn, PyTorch, model validation, ongoing monitoring, Model Risk Management, technical documentation, coding best practices, statistical test design, experimental design, maximum likelihood, BIC, underwriting, credit risk, lending}
 }
 
 \usepackage{enumitem}
-\setlist[itemize]{leftmargin=1.1em, itemsep=1.5pt, topsep=1pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=0.5pt, topsep=0.5pt, parsep=0pt, partopsep=0pt}
 
 \usepackage{titlesec}
 \titleformat{\section}{\large\bfseries\color{accent}\scshape}{}{0pt}{}[\vspace{-3pt}{\color{accent}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{10pt}{7pt}
+\titlespacing*{\section}{0pt}{7pt}{5pt}
 
 % skills table
 \usepackage{tabularx,array,colortbl}
-\usepackage{needspace}
 
 % "last updated" footer
 \usepackage{fancyhdr}
@@ -59,7 +58,6 @@
 
 % \entry{Title}{Dates}{Second line left}{Second line right}
 \newcommand{\entry}[4]{%
-  \Needspace{6\baselineskip}% keep entry heading with its first bullets
   \textbf{#1}\hfill\textcolor{datecol}{#2}%
   \ifx&#3&\else\\{\itshape #3}\hfill{\small #4}\fi\par
   \vspace{-1pt}%
@@ -67,138 +65,158 @@
 \newcommand{\skill}[2]{#1 & #2 \\ \arrayrulecolor{rulegrey}\hline}
 
 \begin{document}
+\fontsize{9.6pt}{11.6pt}\selectfont
 
 %% ---------------------------------------------------------------- HEADER
 \begin{center}
   {\LARGE\bfseries Danish Shakeel Mohammad}\\[3pt]
-  Pune, Maharashtra, India \enspace|\enspace +91 95520 11998 \enspace|\enspace
+  London, UK \enspace|\enspace +44 78237 81284 \enspace|\enspace
   \href{mailto:mohammadsdanish@gmail.com}{mohammadsdanish@gmail.com}\\[1pt]
   \href{https://github.com/TheDansmod}{github.com/TheDansmod} \enspace|\enspace
   \href{https://www.linkedin.com/in/danish-mohammad/}{linkedin.com/in/danish-mohammad}
   \\[6pt]
-  {\color{accent}\itshape Based in Pune \enspace|\enspace Defect triage, test automation and release validation}
+  {\color{accent}\itshape UK Graduate Visa: full right to work until 26 April 2028 (no sponsorship required until then).
+  Happy to relocate to Nottingham for hybrid working.}
 \end{center}
 
 %% ---------------------------------------------------------------- SUMMARY
-\Needspace{12\baselineskip}\section{Summary}
-Detail-oriented software engineer with 2 years at Cisco Systems finding, reproducing and documenting
-defects in a large enterprise network access control platform: root-caused 80+ critical customer-reported
-issues found after release, turned each ambiguous field failure into a reproducible test case, and worked with
-QA, development and support teams across geographies to validate every fix before release. Wrote Selenium
-functional tests and JUnit tests for the features I built and tested REST APIs with Postman, in a full
-Agile/Scrum team (sprints, daily scrums, Jira). Since then, built
-automated test suites and an evaluation harness of 60 curated test cases for my own multi-service application,
-with GitHub Actions CI running lint and tests on every change. When I found that one of my own reported scores
-silently left out failed test cases, I withdrew it and changed the harness so failures are always counted.
-Clear written and spoken communicator; former teaching assistant at BITS Pilani.
-MSc in Artificial Intelligence (QMUL, Merit); BE in Computer Science (BITS Pilani).
+\section{Summary}
+Data scientist with a statistics-first MSc in Artificial Intelligence (QMUL, Merit) and 2 years of production
+software engineering at Cisco. My MSc thesis built a statistical model-selection method: BIC-penalised maximum
+likelihood estimation for linear Gaussian models with latent confounders, tested in designed simulation studies
+across graph size, sample size and density, and on a real protein-signalling dataset. Before that, I rebuilt a
+customer-segmentation (categorisation) pipeline in Python at Epsilon, validating it against the legacy model at every
+stage. Since then I have built model evaluation and validation tooling, including reproducible evaluation runs,
+frozen golden datasets, independent re-implementations and regression gates in CI, and written reliable,
+maintainable, tested Python over large data sets (14~GB, 260k records). I want to apply this rigour in statistics,
+validation and ongoing monitoring to the underwriting and credit-risk models behind lending decisions.
 
 %% ---------------------------------------------------------------- SKILLS
-\Needspace{12\baselineskip}\section{Technical Skills}
-{\renewcommand{\arraystretch}{1.25}%
+\section{Technical Skills}
+{\renewcommand{\arraystretch}{1.12}%
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\bfseries}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
-\skill{Testing}{Manual and automated testing, test case design from specifications, regression testing, defect reproduction, post-release (field) issue testing, fix validation, output-parity (data) validation, benchmarking}
-\skill{Test Automation}{Selenium (functional tests), JUnit, Postman (REST API testing), pytest (unit tests with fakes/mocks, async tests, opt-in markers for slow tests), automated evaluation harness with reproducible run records, rubric-based checks against ground truth}
-\skill{Defect Management}{Agile/Scrum (sprints, daily scrums, worklogs), Jira, root-cause analysis, bug reporting and documentation, triage with development, QA, product and support teams}
-\skill{CI \& Code Quality}{GitHub Actions CI (lint, tests, infrastructure lint), Git PR workflow and code review, Ruff static analysis}
-\skill{Troubleshooting}{Log analysis (structured logging, loguru), tracing (LangSmith), Linux, memory and performance profiling, systemd/cgroup limits}
-\skill{Languages \& Data}{Python, Java, SQL, Bash; PostgreSQL, SQLite, pandas, Parquet}
-\skill{Environments}{Docker/Podman Compose (healthchecks), REST APIs, AWS (S3, DynamoDB, Cognito, IAM, CloudFormation, Bedrock)}
+\skill{Probability \& Statistics}{Maximum likelihood estimation, model selection (BIC/AIC), multivariate Gaussian and linear structural models, causal inference and causal discovery, simulation-study and experimental design, multi-seed ablations, Applied Statistics (MSc)}
+\skill{Machine Learning}{scikit-learn, PyTorch, feature extraction and feature generation (image and text embeddings), customer segmentation, reinforcement learning (PPO, A3C, DDQN), CMA-ES black-box optimisation}
+\skill{Data Manipulation}{Python, SQL, pandas, NumPy, PostgreSQL, SQLite, Parquet/PyArrow, HDF5, Numba JIT for large numerical workloads, parallel and resumable batch jobs}
+\skill{Model Validation \& Monitoring}{Independent validation against a separate implementation, frozen golden datasets, regression gates, reproducible evaluation runs (config, data and git commit logged), rubric-graded model tests, completion-rate reporting, structured logging and tracing for ongoing monitoring}
+\skill{Coding Best Practices}{Typed Python (Pydantic), pytest (fakes, async, coverage baselines), Ruff, PR-based Git workflow, GitHub Actions CI, technical documentation, Docker/Podman, uv, Jira}
+\skill{Cloud}{AWS: S3, Bedrock, DynamoDB, IAM, CloudFormation, EC2, boto3}
 \end{tabularx}}
 
 %% ---------------------------------------------------------------- EXPERIENCE
-\Needspace{12\baselineskip}\section{Work Experience}
+\section{Work Experience}
 \entry{Cisco Systems, Software Engineer}{Aug 2022 -- Sep 2024}{Identity Services Engine (ISE): enterprise network access control and policy platform}{India}
 \begin{itemize}
-  \item Root-caused 80+ critical defects reported from the field after release across ISE 3.3--3.5, including
-        database-consistency anomalies and concurrent-session race conditions in a large asynchronous
-        distributed system, turning ambiguous failures into reproducible test cases and tractable fixes.
-  \item Worked with TAC escalation, QA and product teams across geographies to triage customer-reported
-        issues, reproduce them in-house, document findings and validate fixes before release.
-  \item Wrote Selenium functional tests and JUnit unit tests for every feature I added, and used Postman
-        extensively to exercise and verify REST APIs during development.
-  \item Worked in a full Agile/Scrum team: sprints, daily scrums, Jira tracking and worklogs, with a designated
-        product manager.
-  \item Designed and maintained Java REST CRUD APIs (Spring Boot, Hibernate) for endpoint-identity records
-        produced by a cloud-hosted ML clustering service that classifies network devices; built with Maven and Gradle.
+  \item Root-caused 80+ critical production defects across ISE 3.3--3.5, including database-consistency
+        anomalies and concurrent-session race conditions in a large asynchronous distributed system, turning
+        ambiguous field failures into reproducible test cases and tractable fixes.
   \item Integrated automated profiling-rule proposals from Cisco's managed ML engine into production
-        policy-enforcement workflows for Cisco AI Endpoint Analytics (ISE 3.3), shipped in an enterprise product.
+        policy-enforcement (decisioning) workflows for Cisco AI Endpoint Analytics (ISE 3.3), bringing ML model
+        output into a shipped enterprise product.
+  \item Designed and maintained Java REST CRUD APIs and the database layer for endpoint-identity records
+        produced by a cloud-hosted ML clustering service that categorises network devices.
+  \item Worked cross-functionally with TAC escalation, QA and product teams across geographies, explaining
+        root causes to non-specialist audiences and validating fixes before release.
 \end{itemize}
 
-\vspace{4pt}
+\vspace{2pt}
+\entry{Epsilon Data Management, Analyst Intern}{Jun 2021 -- Aug 2021}{Marketing data and customer analytics}{India}
+\begin{itemize}
+  \item Rebuilt a proprietary SAS customer-segmentation model in Python, validating output parity against the
+        legacy model at every transformation stage; cut processing time by 43\%.
+  \item Replaced opaque SAS macros and manual Excel edits with documented, reproducible logic, so analysts could
+        audit each segmentation decision. This is the same transparency that model governance requires.
+\end{itemize}
+
+\vspace{2pt}
 \entry{BITS Pilani, Teaching Assistant, Reinforcement Learning}{Aug 2021 -- Jan 2022}{}{}
 \begin{itemize}
-  \item Drafted weekly exercise questions and model answers for the Reinforcement Learning course.
-  \item Explained concepts and resolved student doubts in open office hours, and assisted in tutorial classes.
-\end{itemize}
-
-\vspace{4pt}
-\entry{Epsilon Data Management, Analyst Intern}{Jun 2021 -- Aug 2021}{}{}
-\begin{itemize}
-  \item Rebuilt a proprietary SAS customer-segmentation pipeline in Python and verified output parity with the
-        original at every transformation stage; cut processing time by 43\% and gave analysts auditable,
-        reproducible logic in place of opaque SAS macros and manual Excel edits.
-\end{itemize}
-
-%% ---------------------------------------------------------------- PROJECTS
-\Needspace{12\baselineskip}\section{Projects}
-\entry{FRAG: Multi-Service RAG Application over a 260k-Item Catalogue (all code written by me)}{Dec 2025 -- Nov 2026}%
-  {Python, pytest, GitHub Actions, PostgreSQL, Qdrant, LangGraph, Podman, AWS}%
-  {\href{https://github.com/TheDansmod/fashion_mas}{github.com/TheDansmod/fashion\_mas}}
-\begin{itemize}
-  \item \textbf{Automated test suite:} offline pytest suite that replaces the model, catalogue and AWS with fakes,
-        so tests are fast, repeatable and need no network; slow tests against real models sit behind opt-in markers.
-  \item \textbf{Evaluation harness:} 60 curated test queries in 4 groups, scored automatically. Each run writes a
-        reproducible record (model, configuration, git commit, pass/fail status per query), and failed queries are
-        counted rather than dropped. Added rubric-graded tests against catalogue ground truth, run repeatedly
-        to absorb run-to-run variation.
-  \item \textbf{Defect found and fixed (reporting):} discovered that an earlier score averaged only the 31 of 60
-        queries that completed; withdrew it, and all results are now reported with the completion rate.
-  \item \textbf{Defects found and fixed (system):} traced full-machine freezes to a server-side cache growing to
-        14 GB of RAM on image-heavy calls; fixed it by disabling the cache, limiting parallelism and capping the
-        process with a systemd cgroup scope (6 GB, no swap). Found that a model setting caused empty or invalid
-        output, and disabled it by default.
-  \item \textbf{Built-in checks:} a startup check rejects a database collection whose schema does not match the
-        configuration, and a runtime check confirms that every product shown to the user was actually returned
-        by search; the catalogue service returns identical output whether run in-process or over HTTP.
-  \item \textbf{CI and code quality:} GitHub Actions CI (lint, tests, cfn-lint) with pinned action SHAs; Ruff with
-        every rule enabled; structured logging and tracing; AWS changes applied only through reviewed change sets.
-\end{itemize}
-
-\vspace{4pt}
-\entry{High-Throughput Engine for Exhaustive Game Solving (Tinyhouse Chess)}{Sep 2026 -- present}{Python, Numba, bitboards, mmap, custom LSM-tree storage}{}
-\begin{itemize}
-  \item Building a solver that resolves the full game by breadth-first search over the reachable state space,
-        followed by retrograde (backward-induction) analysis from terminal positions; 20M plies/second in the core loop.
-  \item Profiled memory-mapped writes as the bottleneck and designed a sharded LSM-tree storage engine; benchmarked
-        it against RocksDB, which gave lower write throughput and exceeded the disk budget.
+  \item Wrote weekly exercises and model answers, and explained probabilistic and statistical concepts to
+        students in office hours and tutorials.
 \end{itemize}
 
 %% ---------------------------------------------------------------- EDUCATION
-\Needspace{12\baselineskip}\section{Education}
+\section{Education}
 \entry{Queen Mary University of London, MSc Artificial Intelligence (Merit)}{Oct 2024 -- Mar 2026}{}{}
-Courses: Applied Statistics, Artificial Intelligence, Computational Creativity\par\vspace{3pt}
+Relevant modules: Applied Statistics, Artificial Intelligence, Computational Creativity\par\vspace{3pt}
 \entry{BITS Pilani, BE Computer Science (First Division)}{Aug 2018 -- Aug 2022}{}{}
 
 %% ---------------------------------------------------------------- RESEARCH
-\Needspace{12\baselineskip}\section{Research}
+\section{Research}
 \entry{MSc Thesis: Causal Discovery in the Presence of Latent Confounders}{May 2025 -- Dec 2025}%
   {Advisor: Dr.\ Anthony Constantinou, QMUL}%
   {\href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis/blob/main/dissertation_report.pdf}{Dissertation (PDF)} \enspace|\enspace \href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis}{Code (GitHub)}}
 \begin{itemize}
-  \item Evaluated a new structure-learning method against two published baselines
-        (\href{https://arxiv.org/abs/2010.06978}{DCD}, \href{https://proceedings.mlr.press/v52/ogarrio16.html}{GFCI}) on the
-        Sachs network: lowest structural error (SHD 22 vs.\ 53) and shortest runtime (106 s vs.\ 250 s).
-  \item Sped up the RICF estimator 2.7--54$\times$ over the \href{https://ananke.readthedocs.io/en/latest/}{ananke-causal}
-        reference implementation on 5--30-node graphs.
+  \item \textbf{Statistical modelling:} recast score-based structure learning for linear Gaussian structural
+        causal models with latent confounders (ancestral and bow-free ADMGs) as unconstrained continuous
+        optimisation. Models are scored by BIC, using maximum-likelihood fits from the RICF estimator.
+  \item \textbf{Theory:} built two maps from Euclidean space onto each graph class, computable in $O(d^2)$ and
+        $O(d^{2.8})$ time, and proved that they are surjective and invariant to scaling.
+  \item \textbf{Experimental design:} designed simulation studies that varied one factor at a time (number of
+        variables, sample size, average degree, fraction of directed edges). Data was drawn from multivariate
+        Gaussians with controlled covariance, using repeated runs and identical settings for every method.
+  \item \textbf{Results:} on the Sachs protein-signalling dataset, the CMA-ES variant achieved the lowest SHD
+        (22 vs.\ 53), the highest PAG-skeleton F1 (0.58 vs.\ 0.47) and the shortest runtime (106 s vs.\ 250 s)
+        against \href{https://arxiv.org/abs/2010.06978}{DCD} and \href{https://proceedings.mlr.press/v52/ogarrio16.html}{GFCI}; it matched or exceeded DCD on the synthetic benchmarks.
+  \item \textbf{Efficient code:} sped up the RICF estimator 2.7--54$\times$ over the \href{https://ananke.readthedocs.io/en/latest/}{ananke-causal} reference
+        implementation through Numba JIT compilation and precomputed covariance matrices.
 \end{itemize}
 
-\vspace{4pt}
+\vspace{2pt}
 \entry{BE Thesis: Actor-Critic Methods for Adaptive Bitrate Video Streaming}{Jan 2022 -- May 2022}%
   {Advisor: Dr.\ Paresh Saxena, BITS Pilani}{\href{https://github.com/TheDansmod/improving-video-quality-experience-using-actor-critic/releases/download/docs/presentation_condensed.pdf}{Report (PDF)}}
 \begin{itemize}
-  \item Raised average peak Quality of Experience from 17.37 to 47.48 (5 seeds) and diagnosed why a published
-        robust variant (Adversary-Robust A3C) fails on discrete bitrates.
+  \item Raised average peak Quality of Experience from 17.37 to 47.48 (5 seeds) for adaptive bitrate streaming
+        by adding advantage normalisation and gradient clipping to PPO in the \href{https://dl.acm.org/doi/10.1145/3098822.3098843}{Pensieve} framework.
+  \item Ran a multi-seed ablation of five candidate interventions and isolated the two that improved both
+        convergence stability and peak QoE, separating real effects from seed-to-seed noise.
+  \item Diagnosed why Adversary-Robust A3C fails on discrete bitrates: rounding the combined actions removes
+        consistent adversarial pressure, and dropping the adversary at evaluation causes a compounding
+        train--test distribution shift.
+\end{itemize}
+
+%% ---------------------------------------------------------------- PROJECTS
+\section{Projects}
+\entry{FRAG: Multimodal Retrieval and Recommendation System over a 260k-Item Catalogue}{Dec 2025 -- Nov 2026}%
+  {Python, pandas, PyArrow, PyTorch, Qdrant, PostgreSQL, LangGraph, AWS}%
+  {\href{https://github.com/TheDansmod/fashion_mas}{github.com/TheDansmod/fashion\_mas}}
+\begin{itemize}
+  \item \textbf{Large data set manipulation:} converted a 14 GB HDF5 dataset into 260k sharded images and
+        zstd-compressed Parquet metadata, with parallel, idempotent processing that skips completed work on re-run.
+  \item \textbf{Feature extraction:} generated image and text embeddings for all 260k items with two switchable
+        embedding models (local SigLIP or Amazon Nova), indexed with category filters. A startup check rejects
+        an index whose feature dimension does not match the active model.
+  \item \textbf{Validation and honest reporting:} built an evaluation harness over 60 curated queries in 4 groups.
+        Each run records the model, data, config and git commit, and failed cases are counted rather than dropped.
+        After finding that an earlier headline score covered only the 31 of 60 queries that completed, I withdrew
+        it; scores are now always reported with the completion rate. Rubric-graded tests against ground truth
+        are repeated to absorb model variance.
+  \item \textbf{Monitoring and code quality:} structured logging, tracing and per-request cost tracking; offline
+        pytest suite with fakes for every external dependency; Ruff with every rule enabled; CI on every change;
+        infrastructure changed only through reviewed change sets.
+\end{itemize}
+
+\vspace{2pt}
+\entry{pwv: Golden-Dataset Validation and Release Gates for an Encrypted Vault Format}{Oct 2026 -- Nov 2026}%
+  {GitHub Actions, Python, Bash (app code AI-generated to my spec, reviewed by me)}%
+  {\href{https://github.com/TheDansmod/password_manager}{github.com/TheDansmod/password\_manager}}
+\begin{itemize}
+  \item \textbf{Independent validation:} a frozen, versioned golden dataset with SHA-256 manifests and exact
+        expected outputs, checked by an independent Python implementation that shares no code with the system
+        under test. A negative control (a flipped byte must fail) stops the check from passing vacuously.
+  \item \textbf{Ongoing monitoring:} 17-job CI pipeline with nightly full runs, coverage checked against a
+        committed per-module baseline, and every documented requirement mapped to a named test. A release is
+        published only after a green nightly run and a green weekly mutation-testing run.
+\end{itemize}
+
+\vspace{2pt}
+\entry{High-Throughput Engine for Exhaustive Game Solving}{Sep 2026 -- present}{Python, Numba, NumPy, mmap, custom LSM-tree storage}{}
+\begin{itemize}
+  \item Solving Tinyhouse Chess by breadth-first search over the full reachable state space followed by retrograde
+        (backward-induction) analysis; reached 20M plies/second with bitboards and Numba JIT-compiled kernels.
+  \item Profiled the data path, found memory-mapped files to be the write bottleneck, and designed a sharded
+        LSM-tree storage engine; benchmarked it against RocksDB, which gave lower write throughput and
+        exceeded the fixed disk budget.
 \end{itemize}
 
 \end{document}
