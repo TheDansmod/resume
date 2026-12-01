@@ -1,5 +1,5 @@
-% Resume tailored for: Dista Technologies, Software Development Engineer (Java), Pune (fresher, 2023-2026 YOP)
-% Build: pdflatex resume_dista_sde_java.tex   (run once; no bibliography or references)
+% Resume tailored for: Dista Technologies, Test Engineer (QA Tester), Pune
+% Build: pdflatex resume_dista_test_engineer.tex   (run once; no bibliography or references)
 %
 % ATS notes:
 %  - single column, standard section names, no icons, no text boxes; the only table is the
@@ -30,8 +30,8 @@
   colorlinks=true, urlcolor=linkblue, linkcolor=linkblue,
   pdftitle={Danish Shakeel Mohammad - Resume},
   pdfauthor={Danish Shakeel Mohammad},
-  pdfsubject={Software Development Engineer (Java)},
-  pdfkeywords={Java, Spring Boot, Hibernate, Maven, Gradle, JUnit, Selenium, Postman, Agile, Scrum, SQL, Python, data structures, algorithms, OOP, REST APIs, solution design, system architecture, database design, database performance, PostgreSQL, troubleshooting, Git, Docker, AWS, Linux}
+  pdfsubject={Test Engineer / QA Tester},
+  pdfkeywords={QA, Selenium, functional testing, Postman, API testing, JUnit, Agile, Scrum, software testing, manual testing, automated testing, test cases, test plans, regression testing, defect reporting, bug tracking, Jira, root cause analysis, troubleshooting, post-release testing, pytest, CI, GitHub Actions, Python, Java, SQL, Linux}
 }
 
 \usepackage{enumitem}
@@ -76,51 +76,53 @@
   \href{https://github.com/TheDansmod}{github.com/TheDansmod} \enspace|\enspace
   \href{https://www.linkedin.com/in/danish-mohammad/}{linkedin.com/in/danish-mohammad}
   \\[6pt]
-  {\color{accent}\itshape 2026 graduate based in Pune \enspace|\enspace Available to work flexible hours}
+  {\color{accent}\itshape Based in Pune \enspace|\enspace Defect triage, test automation and release validation}
 \end{center}
 
 %% ---------------------------------------------------------------- SUMMARY
 \Needspace{12\baselineskip}\section{Summary}
-Software engineer and 2026 MSc graduate with strong coding skills in Java, SQL and Python, and a head start
-from 2 years at Cisco Systems in a full Agile/Scrum team, where I built Java REST APIs (Spring Boot, Hibernate)
-for an enterprise network access control platform, tested them with JUnit, Selenium and Postman, and root-caused 80+ critical production defects, including database-consistency
-anomalies and race conditions. Comfortable taking a client requirement through to a working design: since
-Cisco I have designed and built, end to end and on my own, FRAG, a multi-service application over a 260k-item
-catalogue, and a custom storage engine whose design I justified by benchmarking it against RocksDB.
-Clear communicator: worked with QA, product and support teams across geographies, and taught as a teaching
-assistant at BITS Pilani. MSc in Artificial Intelligence (QMUL, Merit); BE in Computer Science (BITS Pilani).
+Detail-oriented software engineer with 2 years at Cisco Systems finding, reproducing and documenting
+defects in a large enterprise network access control platform: root-caused 80+ critical customer-reported
+issues found after release, turned each ambiguous field failure into a reproducible test case, and worked with
+QA, development and support teams across geographies to validate every fix before release. Wrote Selenium
+functional tests and JUnit tests for the features I built and tested REST APIs with Postman, in a full
+Agile/Scrum team (sprints, daily scrums, Jira). Since then, built
+automated test suites and an evaluation harness of 60 curated test cases for my own multi-service application,
+with GitHub Actions CI running lint and tests on every change. When I found that one of my own reported scores
+silently left out failed test cases, I withdrew it and changed the harness so failures are always counted.
+Clear written and spoken communicator; former teaching assistant at BITS Pilani.
+MSc in Artificial Intelligence (QMUL, Merit); BE in Computer Science (BITS Pilani).
 
 %% ---------------------------------------------------------------- SKILLS
 \Needspace{12\baselineskip}\section{Technical Skills}
 {\renewcommand{\arraystretch}{1.25}%
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\bfseries}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
-\skill{Languages}{Java (Spring Boot, Hibernate/JPA), SQL, Python (type hints, asyncio, Pydantic), Bash}
-\skill{Core CS}{Data structures and algorithms, object-oriented design, concurrency, graph search (BFS), bitboard representations, complexity analysis}
-\skill{Solution Design}{Service decomposition, RESTful CRUD API design, HTTP services with health endpoints (FastAPI, FastMCP), pluggable backends selected by configuration, typed data contracts, startup validation checks}
-\skill{Databases \& Performance}{PostgreSQL, SQL, SQLite, DynamoDB, data modelling, database-consistency debugging, indexing (HNSW, payload filters), storage-engine design (LSM tree, mmap, compaction), profiling and benchmarking (RocksDB comparison), Numba JIT}
-\skill{Tools \& Deployment}{Maven, Gradle, Postman, Git (PR-based workflow), GitHub Actions CI, Docker/Podman Compose, Linux, systemd/cgroup limits, uv, Jira}
-\skill{Ways of Working}{Agile/Scrum (sprints, daily scrums, worklogs), Jira, working with a product manager}
-\skill{Cloud (AWS)}{EC2, S3, DynamoDB, Cognito, IAM, CloudFormation, Bedrock, boto3}
-\skill{Testing \& Quality}{JUnit, Selenium functional tests, Postman API testing, pytest (unit tests with fakes, async tests), reproducing defects as test cases, Ruff static analysis, structured logging}
+\skill{Testing}{Manual and automated testing, test case design from specifications, regression testing, defect reproduction, post-release (field) issue testing, fix validation, output-parity (data) validation, benchmarking}
+\skill{Test Automation}{Selenium (functional tests), JUnit, Postman (REST API testing), pytest (unit tests with fakes/mocks, async tests, opt-in markers for slow tests), automated evaluation harness with reproducible run records, rubric-based checks against ground truth}
+\skill{Defect Management}{Agile/Scrum (sprints, daily scrums, worklogs), Jira, root-cause analysis, bug reporting and documentation, triage with development, QA, product and support teams}
+\skill{CI \& Code Quality}{GitHub Actions CI (lint, tests, infrastructure lint), Git PR workflow and code review, Ruff static analysis}
+\skill{Troubleshooting}{Log analysis (structured logging, loguru), tracing (LangSmith), Linux, memory and performance profiling, systemd/cgroup limits}
+\skill{Languages \& Data}{Python, Java, SQL, Bash; PostgreSQL, SQLite, pandas, Parquet}
+\skill{Environments}{Docker/Podman Compose (healthchecks), REST APIs, AWS (S3, DynamoDB, Cognito, IAM, CloudFormation, Bedrock)}
 \end{tabularx}}
 
 %% ---------------------------------------------------------------- EXPERIENCE
 \Needspace{12\baselineskip}\section{Work Experience}
 \entry{Cisco Systems, Software Engineer}{Aug 2022 -- Sep 2024}{Identity Services Engine (ISE): enterprise network access control and policy platform}{India}
 \begin{itemize}
-  \item Designed and maintained Java REST CRUD APIs in Spring Boot, with a Hibernate (JPA) persistence layer, for
-        endpoint-identity records produced by a cloud-hosted ML clustering service that classifies network devices;
-        used Postman extensively to develop and exercise the APIs, and built with Maven and Gradle.
-  \item Root-caused 80+ critical production defects across ISE 3.3--3.5, including database-consistency
-        anomalies and concurrent-session race conditions in a large asynchronous distributed system,
-        turning ambiguous field failures into reproducible test cases and tractable fixes.
-  \item Coordinated with TAC escalation, QA and product teams across geographies to triage customer-reported
-        issues, reproduce them in-house, communicate status and validate fixes before each release.
-  \item Wrote JUnit unit tests and Selenium functional tests for the features I added, and worked in a full
-        Agile/Scrum team: sprints, daily scrums, Jira tracking and worklogs, with a designated product manager.
+  \item Root-caused 80+ critical defects reported from the field after release across ISE 3.3--3.5, including
+        database-consistency anomalies and concurrent-session race conditions in a large asynchronous
+        distributed system, turning ambiguous failures into reproducible test cases and tractable fixes.
+  \item Worked with TAC escalation, QA and product teams across geographies to triage customer-reported
+        issues, reproduce them in-house, document findings and validate fixes before release.
+  \item Wrote Selenium functional tests and JUnit unit tests for every feature I added, and used Postman
+        extensively to exercise and verify REST APIs during development.
+  \item Worked in a full Agile/Scrum team: sprints, daily scrums, Jira tracking and worklogs, with a designated
+        product manager.
+  \item Designed and maintained Java REST CRUD APIs (Spring Boot, Hibernate) for endpoint-identity records
+        produced by a cloud-hosted ML clustering service that classifies network devices; built with Maven and Gradle.
   \item Integrated automated profiling-rule proposals from Cisco's managed ML engine into production
-        policy-enforcement workflows for Cisco AI Endpoint Analytics (ISE 3.3), delivered in a shipped
-        enterprise product.
+        policy-enforcement workflows for Cisco AI Endpoint Analytics (ISE 3.3), shipped in an enterprise product.
 \end{itemize}
 
 \vspace{4pt}
@@ -133,49 +135,43 @@ assistant at BITS Pilani. MSc in Artificial Intelligence (QMUL, Merit); BE in Co
 \vspace{4pt}
 \entry{Epsilon Data Management, Analyst Intern}{Jun 2021 -- Aug 2021}{}{}
 \begin{itemize}
-  \item Rebuilt a proprietary SAS customer-segmentation pipeline in Python, validating output parity at every
-        transformation stage; cut processing time by 43\% and gave analysts auditable, reproducible logic
-        in place of opaque SAS macros and manual Excel edits.
+  \item Rebuilt a proprietary SAS customer-segmentation pipeline in Python and verified output parity with the
+        original at every transformation stage; cut processing time by 43\% and gave analysts auditable,
+        reproducible logic in place of opaque SAS macros and manual Excel edits.
 \end{itemize}
 
 %% ---------------------------------------------------------------- PROJECTS
 \Needspace{12\baselineskip}\section{Projects}
 \entry{FRAG: Multi-Service RAG Application over a 260k-Item Catalogue (all code written by me)}{Dec 2025 -- Nov 2026}%
-  {Python, PostgreSQL, Qdrant, FastMCP, LangGraph, Podman, GitHub Actions, AWS}%
+  {Python, pytest, GitHub Actions, PostgreSQL, Qdrant, LangGraph, Podman, AWS}%
   {\href{https://github.com/TheDansmod/fashion_mas}{github.com/TheDansmod/fashion\_mas}}
 \begin{itemize}
-  \item \textbf{Architecture:} designed an 8-stage pipeline with conditional routing (skipping the image path for
-        text-only requests), typed (Pydantic) data contracts between every stage, and a review stage that
-        sends structured corrections back for up to 3 retries.
-  \item \textbf{Services:} catalogue search runs either in-process or as a separate FastMCP service over HTTP
-        (with a health endpoint), returning identical responses either way, so it can be deployed on its own.
-  \item \textbf{Database design:} conversation state persisted through one interface with four interchangeable
-        backends (in-memory, SQLite, PostgreSQL, DynamoDB) chosen by configuration; 260k items indexed in
-        Qdrant with on-disk HNSW and category filters, a startup check that rejects a mismatched collection
-        schema, and an admin CLI for snapshot, restore and copy.
-  \item \textbf{Data pipeline:} converted a 14 GB HDF5 dataset into 260k sharded images and compressed Parquet
-        metadata, with parallel, idempotent uploads that skip existing objects on re-run.
-  \item \textbf{Performance troubleshooting:} traced full-machine freezes to a server-side cache growing to 14 GB
-        of RAM; fixed it by disabling the cache, limiting parallelism and capping the process with a systemd
-        cgroup scope (6 GB, no swap). Runs on a single 8 GB GPU, with a config switch to cloud models on AWS.
-  \item \textbf{Engineering practice:} offline unit-test suite using fakes for the model, catalogue and AWS; Ruff
-        with every rule enabled; GitHub Actions CI with pinned action SHAs; AWS resources as CloudFormation
-        stacks changed only through reviewed change sets.
+  \item \textbf{Automated test suite:} offline pytest suite that replaces the model, catalogue and AWS with fakes,
+        so tests are fast, repeatable and need no network; slow tests against real models sit behind opt-in markers.
+  \item \textbf{Evaluation harness:} 60 curated test queries in 4 groups, scored automatically. Each run writes a
+        reproducible record (model, configuration, git commit, pass/fail status per query), and failed queries are
+        counted rather than dropped. Added rubric-graded tests against catalogue ground truth, run repeatedly
+        to absorb run-to-run variation.
+  \item \textbf{Defect found and fixed (reporting):} discovered that an earlier score averaged only the 31 of 60
+        queries that completed; withdrew it, and all results are now reported with the completion rate.
+  \item \textbf{Defects found and fixed (system):} traced full-machine freezes to a server-side cache growing to
+        14 GB of RAM on image-heavy calls; fixed it by disabling the cache, limiting parallelism and capping the
+        process with a systemd cgroup scope (6 GB, no swap). Found that a model setting caused empty or invalid
+        output, and disabled it by default.
+  \item \textbf{Built-in checks:} a startup check rejects a database collection whose schema does not match the
+        configuration, and a runtime check confirms that every product shown to the user was actually returned
+        by search; the catalogue service returns identical output whether run in-process or over HTTP.
+  \item \textbf{CI and code quality:} GitHub Actions CI (lint, tests, cfn-lint) with pinned action SHAs; Ruff with
+        every rule enabled; structured logging and tracing; AWS changes applied only through reviewed change sets.
 \end{itemize}
 
 \vspace{4pt}
 \entry{High-Throughput Engine for Exhaustive Game Solving (Tinyhouse Chess)}{Sep 2026 -- present}{Python, Numba, bitboards, mmap, custom LSM-tree storage}{}
 \begin{itemize}
   \item Building a solver that resolves the full game by breadth-first search over the reachable state space,
-        followed by retrograde (backward-induction) analysis from terminal positions.
-  \item Reached 20M plies/second in the core loop using a bitboard state representation and Numba
-        JIT-compiled kernels, keeping Python for orchestration and I/O.
-  \item Profiled memory-mapped writes as the bottleneck for the visited-state table and designed a sharded
-        LSM-tree storage engine (in-memory write buffer, streaming mmap-based compaction) that sustains the
-        required write throughput within a fixed disk budget.
-  \item Benchmarked it against RocksDB, whose per-key overhead (block indices, bloom filters, compression
-        metadata) gave lower write throughput and exceeded the disk budget, which justified a workload-specific
-        engine built around fixed-width bitboard keys.
+        followed by retrograde (backward-induction) analysis from terminal positions; 20M plies/second in the core loop.
+  \item Profiled memory-mapped writes as the bottleneck and designed a sharded LSM-tree storage engine; benchmarked
+        it against RocksDB, which gave lower write throughput and exceeded the disk budget.
 \end{itemize}
 
 %% ---------------------------------------------------------------- EDUCATION
@@ -190,21 +186,19 @@ Courses: Applied Statistics, Artificial Intelligence, Computational Creativity\p
   {Advisor: Dr.\ Anthony Constantinou, QMUL}%
   {\href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis/blob/main/dissertation_report.pdf}{Dissertation (PDF)} \enspace|\enspace \href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis}{Code (GitHub)}}
 \begin{itemize}
-  \item Recast graph structure learning with latent confounders as unconstrained continuous optimisation, via
-        two maps computable in $O(d^2)$ and $O(d^{2.8})$ time; on the Sachs network achieved the lowest structural
-        error (SHD 22 vs.\ 53) and shortest runtime (106 s vs.\ 250 s) against
-        \href{https://arxiv.org/abs/2010.06978}{DCD} and \href{https://proceedings.mlr.press/v52/ogarrio16.html}{GFCI}.
+  \item Evaluated a new structure-learning method against two published baselines
+        (\href{https://arxiv.org/abs/2010.06978}{DCD}, \href{https://proceedings.mlr.press/v52/ogarrio16.html}{GFCI}) on the
+        Sachs network: lowest structural error (SHD 22 vs.\ 53) and shortest runtime (106 s vs.\ 250 s).
   \item Sped up the RICF estimator 2.7--54$\times$ over the \href{https://ananke.readthedocs.io/en/latest/}{ananke-causal}
-        reference implementation with Numba JIT compilation and precomputed covariance.
+        reference implementation on 5--30-node graphs.
 \end{itemize}
 
 \vspace{4pt}
 \entry{BE Thesis: Actor-Critic Methods for Adaptive Bitrate Video Streaming}{Jan 2022 -- May 2022}%
   {Advisor: Dr.\ Paresh Saxena, BITS Pilani}{\href{https://github.com/TheDansmod/improving-video-quality-experience-using-actor-critic/releases/download/docs/presentation_condensed.pdf}{Report (PDF)}}
 \begin{itemize}
-  \item Raised average peak Quality of Experience from 17.37 to 47.48 (5 seeds) for adaptive bitrate streaming by
-        adding advantage normalisation and gradient clipping to PPO in the \href{https://dl.acm.org/doi/10.1145/3098822.3098843}{Pensieve}
-        framework, converging in half the timesteps at about 21\% higher training throughput.
+  \item Raised average peak Quality of Experience from 17.37 to 47.48 (5 seeds) and diagnosed why a published
+        robust variant (Adversary-Robust A3C) fails on discrete bitrates.
 \end{itemize}
 
 \end{document}
