@@ -1,5 +1,5 @@
-% Resume tailored for: Longshot Systems, Graduate Machine Learning Researcher (quantitative modelling), London
-% Build: pdflatex resume_longshot_mle.tex   (run once; no bibliography or references)
+% Resume tailored for: Lexsi Labs, AI Agent Engineer Intern (Applied AI, remote, part-time)
+% Build: pdflatex resume_lexsi_agent_intern.tex   (run once; no bibliography or references)
 %
 % ATS notes:
 %  - single column, standard section names, no icons, no text boxes; the only table is the
@@ -30,8 +30,8 @@
   colorlinks=true, urlcolor=linkblue, linkcolor=linkblue,
   pdftitle={Danish Shakeel Mohammad - Resume},
   pdfauthor={Danish Shakeel Mohammad},
-  pdfsubject={Graduate Machine Learning Researcher},
-  pdfkeywords={machine learning, statistics, probabilistic modelling, maximum likelihood, BIC, model selection, tabular data, Python, NumPy, pandas, scikit-learn, PyTorch, Numba, reinforcement learning, causal discovery, experimental design, benchmarking, research}
+  pdfsubject={AI Agent Engineer Intern},
+  pdfkeywords={AI agents, LangGraph, LangChain, MCP, FastMCP, RAG, LLM evaluation, LLM-as-a-judge, agent harness, tool use, AWS Bedrock, Qdrant, Python, Pydantic, pytest, CI/CD, reinforcement learning, research}
 }
 
 \usepackage{enumitem}
@@ -70,31 +70,113 @@
 %% ---------------------------------------------------------------- HEADER
 \begin{center}
   {\LARGE\bfseries Danish Shakeel Mohammad}\\[3pt]
-  Waterloo Gardens, London, UK \enspace|\enspace +44 78237 81284 \enspace|\enspace
+  Pune, Maharashtra, India \enspace|\enspace +91 95520 11998 \enspace|\enspace
   \href{mailto:mohammadsdanish@gmail.com}{mohammadsdanish@gmail.com}\\[1pt]
   \href{https://github.com/TheDansmod}{github.com/TheDansmod} \enspace|\enspace
   \href{https://www.linkedin.com/in/danish-mohammad/}{linkedin.com/in/danish-mohammad}
-  \\[6pt]
-  {\color{accent}\itshape UK Graduate Visa: full right to work until 26 April 2028 (no sponsorship required until then)}
 \end{center}
 
 %% ---------------------------------------------------------------- SUMMARY
 \section{Summary}
-Machine learning researcher with an MSc in Artificial Intelligence (Queen Mary University of London, Merit) whose
-seven-month dissertation was original statistical-modelling research: a new method for learning causal graphs with
-latent confounders from tabular data, built on maximum-likelihood fitting of Gaussian models, BIC model selection
-and black-box optimisation (PPO, CMA-ES), with proofs and controlled experiments against published baselines.
-Earlier, a BE thesis that improved a published reinforcement-learning system through multi-seed ablations. I work in
-Python (NumPy, Numba, PyTorch, pandas, scikit-learn), speed up numerical code by up to 54$\times$, and report results
-with their failure cases. Two years of production engineering at Cisco, including shipping ML-engine output in an
-enterprise product, mean I can take a model from idea to implementation.
+AI engineer with an MSc in Artificial Intelligence (QMUL, Merit) and two years of production software engineering at
+Cisco. I design, build and evaluate agentic systems end to end as sole owner: my main project, FRAG, is a self-correcting
+multimodal LangGraph agent with tool use over an MCP server, checkpointed state, typed outputs, a reproducible
+LLM-as-a-judge evaluation harness, and a cost-guarded AWS deployment. I care about how agents fail: I have
+debugged runaway tool loops, invalid structured output from small models, and an evaluation score that silently
+excluded failed queries, and I report results with their completion rates and confidence intervals. My research
+background (a causal-discovery MSc thesis and a reinforcement-learning BE thesis) means I am comfortable reading
+papers, running controlled experiments and documenting findings honestly.
 
-%% ---------------------------------------------------------------- EDUCATION
-\section{Education}
-\entry{Queen Mary University of London, MSc Artificial Intelligence (Merit)}{Oct 2024 -- Mar 2026}{}{}
-Taught MSc with a independent research dissertation (below). Modules: Applied Statistics, Artificial Intelligence, Computational Creativity\par\vspace{3pt}
-\entry{BITS Pilani, BE Computer Science (First Division)}{Aug 2018 -- Aug 2022}{}{}
-Thesis on deep reinforcement learning (below); Teaching Assistant for Reinforcement Learning\par
+%% ---------------------------------------------------------------- SKILLS
+\section{Technical Skills}
+{\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\bfseries}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\skill{Agents \& Orchestration}{LangGraph (state machines, conditional routing, checkpointing, multi-turn threads), LangChain (\texttt{create\_agent}, tool-call limit middleware, structured output), MCP (FastMCP server, LangChain MCP adapters), tool calling, planner/critic (Self-RAG-style) loops, human-in-the-loop sessions}
+\skill{LLMs \& Evaluation}{AWS Bedrock (Claude Haiku 4.5, Amazon Nova), Ollama (Qwen3.5), provider-agnostic model factory, Pydantic-constrained outputs, prompt engineering, rubric-based LLM-as-a-judge (G-Eval style), rule-based constraint checks, bootstrap confidence intervals, LangSmith tracing, token and cost accounting}
+\skill{Retrieval \& Data}{Multimodal RAG, Qdrant (named vectors, HNSW, payload filters), Marqo-FashionSigLIP and Amazon Nova embeddings, SQL, PostgreSQL, SQLite, Parquet, pandas, NumPy}
+\skill{Backend \& Cloud}{Python (asyncio, Pydantic, dependency injection), Java, FastAPI, REST, Chainlit; AWS (Bedrock, S3, DynamoDB, Cognito, IAM, CloudFormation, EC2, Lambda), Docker/Podman, GitHub Actions CI/CD with OIDC}
+\skill{ML \& Research}{PyTorch, reinforcement learning (PPO, A3C, DDQN), causal discovery, CMA-ES, Numba, scikit-learn, multi-seed ablations}
+\skill{Engineering Practice}{pytest (fakes, async, coverage gates), Ruff, structured logging, Git, uv, Jira}
+\end{tabularx}}
+
+%% ---------------------------------------------------------------- PROJECTS
+\section{Projects}
+\entry{FRAG: Self-Correcting Multimodal Agentic RAG System (sole owner)}{Dec 2025 -- Nov 2026}%
+  {LangGraph, LangChain, FastMCP, AWS Bedrock, Qdrant, DynamoDB, CloudFormation}%
+  {\href{https://github.com/TheDansmod/fashion_mas}{github.com/TheDansmod/fashion\_mas}}
+\begin{itemize}
+  \item \textbf{Agent architecture:} 8-node LangGraph state machine (intake, quantifier, intent, vision, modifier,
+        tool-using recommender, critic, explainer) with conditional routing. Every LLM call is constrained to a Pydantic
+        schema. A Self-RAG-style critic checks the picks against the request and sends a structured correction back to
+        the planner, at most 3 times per turn. Product IDs the model picks are checked against the IDs the search tool
+        actually returned, with one corrective retry.
+  \item \textbf{Tools and MCP:} catalogue search over 260k items (Qdrant, image and text vectors) exposed as LLM tools,
+        in-process or through a custom FastMCP server over streamable HTTP with identical output either way. Tool
+        results carry images, so the model compares what products look like.
+  \item \textbf{State and memory:} state checkpointed per conversation thread (SQLite, Postgres or DynamoDB with TTL
+        and compression), so follow-ups such as ``the second one, but in black'' are rewritten into standalone requests.
+        Earlier images are referenced by description, not re-sent.
+  \item \textbf{Evaluation harness:} \texttt{frag eval} runs 60 curated queries, then a different LLM (Claude Haiku 4.5)
+        judges each answer on visual grounding, item suitability and completeness, writing its explanation before the
+        score. Rule-based checks run beside it. Each run is a self-contained directory recording models, config and git
+        commit. Result: 8.41/10 (95\% bootstrap CI 7.95--8.81), 60/60 queries completed, at about \$0.30 per run.
+  \item \textbf{Failure modes found and fixed:} an unbounded search loop (47 minutes, 15.6M tokens) fixed with a per-item
+        tool-call cap; small models skipping structured output (prose fallback plus ID validation, reasoning mode
+        disabled); an earlier score that averaged only the 31 of 60 queries that completed, which I withdrew, so scores
+        are now always reported with the completion rate; a 14 GB inference-cache memory freeze fixed with cgroup limits.
+  \item \textbf{Production engineering:} deployed on AWS (CloudFront, EC2, Bedrock, Cognito, DynamoDB, S3, 11
+        CloudFormation stacks) for about \$2/month, with per-user and global daily message caps, budget actions and
+        client-side rate limiting. 190 offline tests with fake LLMs (94\% coverage), Ruff with every rule enabled and
+        CI/CD deploying through GitHub OIDC. Provider-agnostic models (Bedrock, Ollama), typed settings, LangSmith
+        tracing and per-session token-cost tracking.
+\end{itemize}
+
+\vspace{2pt}
+\entry{pwv: CI/CD, Golden Dataset and Release Gates for an Encrypted Password Manager}{Oct 2026 -- Nov 2026}%
+  {GitHub Actions, Python, Bash (code AI-generated to my spec, reviewed by me)}%
+  {\href{https://github.com/TheDansmod/password_manager}{github.com/TheDansmod/password\_manager}}
+\begin{itemize}
+  \item Wrote the specification and reviewed every AI-generated change before commit. Built a 17-job CI pipeline (lint,
+        tests in 5 configurations, fuzzing, sanitizers, per-module coverage baseline) behind a single required gate, with
+        releases allowed only after green nightly and mutation-testing runs.
+  \item Frozen, versioned golden files checked by an independent Python implementation, with a negative control so the
+        check cannot pass vacuously.
+\end{itemize}
+
+\vspace{2pt}
+\entry{High-Throughput Engine for Exhaustive Game Solving (Tinyhouse Chess)}{Sep 2026 -- present}{Python, Numba, NumPy, mmap, custom LSM-tree storage}{}
+\begin{itemize}
+  \item Breadth-first search over the full reachable state space, then retrograde analysis; 20M plies/s with bitboards and
+        Numba JIT. Profiling showed mmap writes to be the bottleneck, so I designed a sharded LSM-tree store that beat
+        RocksDB on write throughput within a fixed disk budget.
+\end{itemize}
+
+%% ---------------------------------------------------------------- EXPERIENCE
+\section{Work Experience}
+\entry{Cisco Systems, Software Engineer}{Aug 2022 -- Sep 2024}{Identity Services Engine (ISE): enterprise network access control and policy platform}{India}
+\begin{itemize}
+  \item Integrated automated profiling-rule proposals from Cisco's managed ML engine into production policy-enforcement
+        workflows for Cisco AI Endpoint Analytics (ISE 3.3), bringing ML output into a shipped enterprise product.
+  \item Designed and maintained Java REST CRUD APIs and the database layer for endpoint-identity records produced by a
+        cloud-hosted ML clustering service.
+  \item Root-caused 80+ critical production defects across ISE 3.3--3.5, including database-consistency anomalies and
+        concurrent-session race conditions in a large asynchronous distributed system, turning ambiguous field failures
+        into reproducible test cases and fixes.
+  \item Worked with TAC escalation, QA and product teams across geographies to triage issues and validate fixes.
+\end{itemize}
+
+\vspace{2pt}
+\entry{BITS Pilani, Teaching Assistant, Reinforcement Learning}{Aug 2021 -- Jan 2022}{}{}
+\begin{itemize}
+  \item Wrote weekly exercises and model answers, ran office hours and assisted in tutorials.
+\end{itemize}
+
+\vspace{2pt}
+\entry{Epsilon Data Management, Analyst Intern}{Jun 2021 -- Aug 2021}{}{}
+\begin{itemize}
+  \item Rebuilt a proprietary SAS segmentation pipeline in Python with output parity validated at every stage; cut
+        processing time by 43\% and gave analysts auditable logic.
+\end{itemize}
 
 %% ---------------------------------------------------------------- RESEARCH
 \section{Research}
@@ -102,124 +184,26 @@ Thesis on deep reinforcement learning (below); Teaching Assistant for Reinforcem
   {Advisor: Dr.\ Anthony Constantinou, QMUL}%
   {\href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis/blob/main/dissertation_report.pdf}{Dissertation (PDF)} \enspace|\enspace \href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis}{Code (GitHub)}}
 \begin{itemize}
-  \item \textbf{Problem and method:} learning the structure of linear Gaussian models with unobserved confounders
-        (ancestral and bow-free ADMGs) is a discrete search problem that is NP-hard in general. I recast it as
-        unconstrained continuous optimisation with no acyclicity penalty, via two maps from Euclidean space
-        onto each graph class (computable in $O(d^2)$ and $O(d^{2.8})$ time), and proved surjectivity and
-        scale invariance.
-  \item \textbf{Statistical modelling:} scored each candidate graph by BIC, with maximum-likelihood parameters
-        fitted by RICF on the data covariance. Searched with two black-box optimisers: PPO in a one-step
-        environment (cyclically annealed entropy regularisation) and CMA-ES (margin-maximising regulariser
-        bounded so it preserves the BIC ordering).
-  \item \textbf{Experiments:} compared against \href{https://arxiv.org/abs/2010.06978}{DCD} and \href{https://proceedings.mlr.press/v52/ogarrio16.html}{GFCI} on synthetic data generated from random graphs,
-        varying sample size, number of variables, density and fraction of directed edges, and on the real Sachs
-        protein-signalling data (853 observational samples). On Sachs, CMA-ES gave the lowest SHD (22 vs.\ 53),
-        the highest PAG-skeleton F1 (0.58 vs.\ 0.47) and the shortest runtime (106 s vs.\ 250 s); on the synthetic
-        benchmarks it matched or exceeded DCD. The report also notes where the BIC score is not consistent
-        (bow-free graphs) and where the small Sachs sample limits it.
-  \item \textbf{Performance:} sped up the RICF estimator 2.7--54$\times$ over the \href{https://ananke.readthedocs.io/en/latest/}{ananke-causal} reference implementation on 5--30-node
-        graphs with Numba JIT compilation and precomputed covariance; experiment runner logs every run's
-        parameters and results for reproducibility.
+  \item Recast structure learning for linear Gaussian models with latent confounders (ancestral and bow-free ADMGs) as
+        unconstrained continuous optimisation via two maps from Euclidean space onto each graph class ($O(d^2)$ and
+        $O(d^{2.8})$), with proofs of surjectivity and scale invariance. Minimised BIC with PPO and CMA-ES.
+  \item On the Sachs network, the CMA-ES variant achieved the lowest SHD (22 vs.\ 53) and shortest runtime (106 s vs.\ 250 s)
+        against \href{https://arxiv.org/abs/2010.06978}{DCD} and \href{https://proceedings.mlr.press/v52/ogarrio16.html}{GFCI}. Sped up the RICF estimator 2.7--54$\times$ with Numba.
 \end{itemize}
 
 \vspace{2pt}
 \entry{BE Thesis: Actor-Critic Methods for Adaptive Bitrate Video Streaming}{Jan 2022 -- May 2022}%
   {Advisor: Dr.\ Paresh Saxena, BITS Pilani}{\href{https://github.com/TheDansmod/improving-video-quality-experience-using-actor-critic/releases/download/docs/presentation_condensed.pdf}{Report (PDF)}}
 \begin{itemize}
-  \item Raised average peak Quality of Experience from 17.37 to 47.48 (5 seeds) over the \href{https://dl.acm.org/doi/10.1145/3098822.3098843}{Pensieve} framework by
-        adding advantage normalisation and gradient clipping to PPO; surpassed Pensieve's A3C learning curve within
-        500k timesteps (vs.\ 1M) at about 21\% higher training throughput (2,100 vs.\ 1,730 timesteps/s).
-  \item Ran a multi-seed ablation of five PPO implementation-level optimisations and isolated the two that
-        improved both convergence stability and peak QoE.
-  \item Diagnosed why Adversary-Robust A3C fails on discrete bitrates: rounding the combined protagonist and
-        adversary actions removes consistent adversarial pressure, and dropping the adversary at evaluation
-        causes a compounding train--test distribution shift.
+  \item Raised average peak QoE from 17.37 to 47.48 (5 seeds) by adding advantage normalisation and gradient clipping to
+        PPO in the \href{https://dl.acm.org/doi/10.1145/3098822.3098843}{Pensieve} framework, via a multi-seed ablation of five PPO optimisations; also diagnosed why
+        Adversary-Robust A3C fails on discrete actions.
 \end{itemize}
 
-%% ---------------------------------------------------------------- SKILLS
-\section{Technical Skills}
-{\renewcommand{\arraystretch}{1.12}%
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\bfseries}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
-\skill{Languages}{Python (NumPy, pandas, scikit-learn, XGBoost, SHAP, PyTorch, Numba, asyncio, Pydantic), SQL, Java, Bash}
-\skill{Statistics \& Modelling}{Maximum likelihood estimation, BIC model selection, multivariate Gaussian models and covariance estimation, probabilistic graphical models, causal discovery, baseline comparison and controlled experiment design (varying sample size, dimension and sparsity)}
-\skill{Machine Learning}{Gradient-boosted decision trees (XGBoost) with early stopping and SHAP, train/validation/test splits grouped to avoid leakage, reinforcement learning (PPO, A3C, DDQN, Q-learning, SARSA, linear function approximation), black-box and evolutionary optimisation (CMA-ES), multi-seed ablations, training-stability techniques (advantage normalisation, gradient clipping, entropy annealing), embeddings and vector search (Qdrant)}
-\skill{Performance \& Data}{Numba JIT, profiling, vectorisation, bitboards, memory-mapped I/O, Parquet/PyArrow, HDF5, PostgreSQL, 14~GB / 260k-record pipelines}
-\skill{Engineering Practice}{Git (PR workflow), pytest (coverage baselines), GitHub Actions CI, Ruff, typed Python, structured logging, Docker/Podman, Linux, AWS (S3, Bedrock, DynamoDB, CloudFormation), Jira}
-\end{tabularx}}
-
-%% ---------------------------------------------------------------- EXPERIENCE
-\section{Work Experience}
-\entry{Cisco Systems, Software Engineer}{Aug 2022 -- Sep 2024}{Identity Services Engine (ISE): enterprise network access control and policy platform}{India}
-\begin{itemize}
-  \item Integrated automated profiling-rule proposals from Cisco's managed ML engine into production
-        policy-enforcement workflows for Cisco AI Endpoint Analytics (ISE 3.3), bringing ML output into a
-        shipped enterprise product.
-  \item Designed and maintained Java REST CRUD APIs and the database layer for endpoint-identity records
-        produced by a cloud-hosted ML clustering service that classifies network devices.
-  \item Root-caused 80+ critical production defects across ISE 3.3--3.5, including database-consistency
-        anomalies and concurrent-session race conditions in a large asynchronous distributed system,
-        turning ambiguous field failures into reproducible test cases and tractable fixes.
-  \item Worked with TAC escalation, QA and product teams across geographies to triage customer-reported
-        issues and validate fixes before release.
-\end{itemize}
-
-\vspace{2pt}
-\entry{Epsilon Data Management, Analyst Intern}{Jun 2021 -- Aug 2021}{}{}
-\begin{itemize}
-  \item Rebuilt a proprietary SAS customer-segmentation pipeline in Python, validating output parity at every
-        transformation stage; cut processing time by 43\% and gave analysts auditable, reproducible logic
-        in place of opaque SAS macros and manual Excel edits.
-\end{itemize}
-
-%% ---------------------------------------------------------------- PROJECTS
-\section{Projects}
-\entry{Re-implementation of a Published Gradient-Boosted-Tree Model for Nuclear Cross-Sections (in progress, with a collaborator)}{Nov 2026 -- present}%
-  {Python, XGBoost, SHAP, gradient-boosted decision trees}{}
-\begin{itemize}
-  \item Re-implementing a 2025 \emph{Nucl.\ Instrum.\ Methods B} paper (Besnard-Vauterin et al.) that predicts
-        ($\gamma$,n) photo-nuclear cross-sections from tabular nuclear features (mass, shell effects, separation
-        energies, deformation) with XGBoost gradient-boosted decision trees.
-  \item Split the data 80/10/10 by isotope into training, validation and test sets, so that the score measures
-        generalisation to unseen isotopes rather than interpolation within a seen one. Train with early stopping on
-        validation RMSE, and interpret the model with SHAP feature-importance analysis.
-  \item Still to do: the paper's 100-fold bootstrap retraining for confidence intervals. Work in progress; I have no
-        final results to report yet.
-\end{itemize}
-
-\vspace{2pt}
-\entry{High-Throughput Engine for Exhaustive Game Solving (all code written by me)}{Sep 2026 -- present}{Python, Numba, bitboards, mmap, custom LSM-tree storage}{}
-\begin{itemize}
-  \item Building a solver that resolves the full game of Tinyhouse Chess by breadth-first search over the reachable
-        state space, then retrograde (backward-induction) analysis from terminal positions.
-  \item Reached 20M plies/second in the core loop with a bitboard state representation and Numba JIT kernels,
-        keeping Python for orchestration and I/O.
-  \item Profiled the visited-state table and found memory-mapped writes to be the bottleneck; designed a sharded
-        LSM-tree storage engine that sustains the required write throughput within a fixed disk budget, and
-        benchmarked it against RocksDB, which had lower write throughput and exceeded the disk budget.
-\end{itemize}
-
-\vspace{2pt}
-\entry{FRAG: Multimodal RAG Agent over a 260k-Item Catalogue (all code written by me)}{Dec 2025 -- Nov 2026}%
-  {Python, PyTorch, LangGraph, Qdrant, Ollama, PostgreSQL, AWS}%
-  {\href{https://github.com/TheDansmod/fashion_mas}{github.com/TheDansmod/fashion\_mas}}
-\begin{itemize}
-  \item Built the data pipeline (14~GB HDF5 to sharded images and Parquet; parallel, idempotent, resumable) and
-        embedded and indexed 260k items in Qdrant with two switchable embedding backends; an 8-node LangGraph
-        agent with a Self-RAG-style critic and Pydantic-typed outputs sits on top.
-  \item \textbf{Evaluation discipline:} LLM-as-a-judge harness over 60 curated queries; every run records model,
-        embedder and git commit. Found that an earlier score averaged only the 31 of 60 queries that completed,
-        withdrew it, and now always reports scores with the completion rate. Model-quality tests are run
-        repeatedly to absorb model variance.
-  \item Served the LLM and encoder on one 8~GB GPU; traced machine freezes to a 14~GB inference-server cache and
-        fixed them with parallelism limits and cgroup caps. Offline pytest suite, Ruff, GitHub Actions CI.
-\end{itemize}
-
-\vspace{2pt}
-\entry{AI in Games (QMUL): Reinforcement Learning on a Stochastic Environment (group project)}{Jan 2025}%
-  {Python, NumPy}{}
-\begin{itemize}
-  \item Implemented the frozen-lake environment (transition and reward model), policy evaluation, policy iteration and
-        linear Q-learning with function approximation, and sped-up SARSA and Q-learning.
-\end{itemize}
+%% ---------------------------------------------------------------- EDUCATION
+\section{Education}
+\entry{Queen Mary University of London, MSc Artificial Intelligence (Merit)}{Oct 2024 -- Mar 2026}{}{}
+Modules: Applied Statistics, Artificial Intelligence, Computational Creativity\par\vspace{3pt}
+\entry{BITS Pilani, BE Computer Science (First Division)}{Aug 2018 -- Aug 2022}{}{}
 
 \end{document}
