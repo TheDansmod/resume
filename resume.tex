@@ -1,11 +1,10 @@
-% Resume tailored for: Fibe, Data Analyst Intern / Junior Data Analyst (Pune, work from office)
-% Build: pdflatex resume_fibe_data_analyst.tex   (run twice for the page count; no bibliography)
+% Resume tailored for: Talan Data x AI (UK), AI Engineer
+% Build: pdflatex resume_talan_ai_engineer.tex   (run twice for the page count; no bibliography)
 %
 % ATS notes:
 %  - single column, standard section names, no icons, no photo, no text boxes; the only table is the
 %    simple two-column skills table, which parsers read row by row
 %  - \pdfgentounicode + T1 fonts so copied/parsed text matches what is printed
-%  - every link is also printed as visible text, so a parser that drops hyperlinks keeps it
 
 \documentclass[10pt,a4paper]{article}
 
@@ -27,10 +26,10 @@
 \usepackage{hyperref}
 \hypersetup{
   colorlinks=true, urlcolor=linkblue, linkcolor=linkblue,
-  pdftitle={Danish Shakeel Mohammad - Resume - Data Analyst},
+  pdftitle={Danish Shakeel Mohammad - Resume},
   pdfauthor={Danish Shakeel Mohammad},
-  pdfsubject={Data Analyst Intern / Junior Data Analyst, Fibe, Pune},
-  pdfkeywords={Data Analyst, SQL, PostgreSQL, SQLite, database, Python, pandas, NumPy, data cleaning, data validation, data analysis, trends, anomalies, insights, reporting, statistics, customer segmentation, fintech, Pune}
+  pdfsubject={AI Engineer, Talan Data x AI},
+  pdfkeywords={AI Engineer, data science, machine learning, generative AI, LLM, prompt engineering, RAG, retrieval-augmented generation, AI agents, agentic workflows, LangGraph, LangChain, MCP, Python, pandas, NumPy, scikit-learn, XGBoost, PyTorch, feature engineering, model evaluation, testing, monitoring, MLOps, LLMOps, CI/CD, cloud AI platforms, AWS Bedrock, consulting, mentoring}
 }
 
 \usepackage{enumitem}
@@ -49,7 +48,7 @@
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}%
   \renewcommand{\footrulewidth}{0pt}%
-  \lfoot{\footnotesize\color{gray}Danish Shakeel Mohammad -- Data Analyst}%
+  \lfoot{\footnotesize\color{gray}Danish Shakeel Mohammad -- AI Engineer}%
   \rfoot{\footnotesize\color{gray}Page \thepage\ of \pageref*{LastPage}\ \enspace|\enspace Last updated: 9 December 2026}%
 }
 
@@ -65,136 +64,141 @@
 \newcommand{\skill}[2]{#1 & #2 \\ \arrayrulecolor{rulegrey}\hline}
 
 \begin{document}
-\fontsize{9.8pt}{11.9pt}\selectfont
+\fontsize{9.6pt}{11.6pt}\selectfont
 
 %% ---------------------------------------------------------------- HEADER
 \begin{center}
   {\LARGE\bfseries Danish Shakeel Mohammad}\\[3pt]
-  Kalyaninagar, Pune, Maharashtra 411006 \enspace|\enspace +91 95520 11998 \enspace|\enspace
+  London, UK \enspace|\enspace \href{tel:+447823781284}{+44 7823 781284} \enspace|\enspace
   \href{mailto:mohammadsdanish@gmail.com}{mohammadsdanish@gmail.com}\\[1pt]
-  \href{https://github.com/TheDansmod}{github.com/TheDansmod} \enspace|\enspace
-  \href{https://www.linkedin.com/in/danish-mohammad/}{linkedin.com/in/danish-mohammad}
+  \href{https://thedansmod.github.io/}{Portfolio} \enspace|\enspace
+  \href{https://github.com/TheDansmod}{GitHub} \enspace|\enspace
+  \href{https://www.linkedin.com/in/danish-mohammad/}{LinkedIn}
   \\[6pt]
-  {\color{accent}\itshape Applying for: Data Analyst Intern / Junior Data Analyst \enspace|\enspace Based in Pune, available to work from office \enspace|\enspace Open to join immediately}
+  {\color{accent}\itshape UK Graduate Visa: full, unrestricted right to work in the UK until 26 April 2028. Happy to work on client sites, travel and stay away from home for extended periods.}
 \end{center}
 
 %% ---------------------------------------------------------------- SUMMARY
-\Needspace{8\baselineskip}\section{Summary}
-Analytical problem-solver with a strong foundation in SQL, databases and Python data analysis (pandas, NumPy), and a
-statistics-heavy academic background: MSc in Artificial Intelligence (Queen Mary University of London, Merit; Applied
-Statistics module) and BE in Computer Science (BITS Pilani). Started as an \textbf{Analyst Intern at Epsilon}, rebuilding
-a customer-segmentation pipeline in Python with stage-by-stage validation against the original output (43\% faster).
-Then spent \textbf{2 years at Cisco Systems}, building the database layer and APIs for device-identity records and
-root-causing 80+ critical production defects, including database-consistency anomalies, together with QA, product and
-support teams. Since then I have cleaned, validated and analysed large datasets (a 14 GB, 260k-record catalogue; real
-and synthetic experimental data), turned results into clear comparisons and charts, and reported findings honestly,
-including their limits. Pune-based and open to join immediately.
+\section{Profile}
+Hands-on AI engineer with a data science foundation: \textbf{MSc in Artificial Intelligence} (Queen Mary University of
+London, Merit; Applied Statistics) and \textbf{BE in Computer Science} (BITS Pilani), plus \textbf{2 years as a software
+engineer at Cisco} and an analyst internship at Epsilon. I build \textbf{GenAI features} (prompting, structured outputs,
+multimodal RAG over 260k items, LangGraph agents with tool calling and MCP) and \textbf{classical ML} (data preparation,
+feature engineering, statistical model scoring, reinforcement learning, XGBoost), and I evaluate both honestly with
+reproducible harnesses, confidence intervals and ablations. I write production-minded Python: typed, tested (190 tests,
+94\% coverage), CI/CD, documented, and deployed on a cloud AI platform (AWS Bedrock). I have worked to other people's
+designs in cross-site teams at Cisco, explained root causes to support and product staff, and taught and guided students
+as a teaching assistant. I want to grow towards a lead role through consulting delivery on real client problems.
 
 %% ---------------------------------------------------------------- SKILLS
-\Needspace{10\baselineskip}\section{Technical Skills}
-{\renewcommand{\arraystretch}{1.18}%
+\section{Technical Skills}
+{\renewcommand{\arraystretch}{1.12}%
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\bfseries}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
-\skill{SQL \& Databases}{SQL, PostgreSQL, SQLite, relational data modelling, database layer design (Hibernate/JPA), investigating database-consistency issues, DynamoDB}
-\skill{Python for Data}{pandas, NumPy, scikit-learn, XGBoost, SHAP, Parquet/PyArrow, HDF5; typed, tested Python (pytest)}
-\skill{Data Analysis}{Collecting, cleaning, transforming and validating datasets; output reconciliation against a reference; exploratory analysis; identifying trends, patterns and anomalies; customer segmentation; comparing results across conditions and presenting them in tables and charts}
-\skill{Statistics}{Descriptive statistics, maximum-likelihood estimation, model selection (BIC), bootstrap confidence intervals, train/validation/test splits that avoid leakage, multi-run averaging, precision/recall/F1}
-\skill{Tools \& Ways of Working}{Git, GitHub Actions, Linux, Bash, Java, Docker/Podman, AWS (S3, DynamoDB); Agile/Scrum, Jira; cross-functional collaboration and explaining findings to non-specialists}
+\skill{GenAI, LLMs \& RAG}{Prompt engineering, structured outputs (Pydantic schemas), retrieval-augmented generation (text and image), embeddings, vector search (Qdrant: HNSW, payload filters), LLMs (Claude, Amazon Nova, Qwen3.5) via AWS Bedrock and Ollama}
+\skill{AI Agents}{LangGraph (conditional routing, critic/retry loops, checkpointed memory), LangChain, tool calling, MCP servers (FastMCP), multi-turn conversation state}
+\skill{Data Science \& ML}{pandas, NumPy, scikit-learn, XGBoost, SHAP, PyTorch (GPU training); data cleaning and validation, feature engineering, leakage-free train/validation/test splits, maximum likelihood and BIC, reinforcement learning (PPO, A3C, actor-critic), CMA-ES}
+\skill{Evaluation \& Monitoring}{LLM-as-a-judge, golden query sets, bootstrap confidence intervals, precision/recall/F1, multi-seed ablations, LangSmith tracing, structured logging, per-message token-cost tracking}
+\skill{Engineering, MLOps \& LLMOps}{Python (type hints, asyncio), SQL, Java, Bash; pytest, Ruff, uv, Git PR workflow, GitHub Actions CI/CD, Docker/Podman Compose, Linux; config-driven model/provider switching; Numba JIT and profiling}
+\skill{Cloud \& Data}{AWS (Bedrock, S3, EC2, DynamoDB, Cognito, IAM, CloudFormation), PostgreSQL, SQLite, Parquet/PyArrow, HDF5}
 \end{tabularx}}
 
 %% ---------------------------------------------------------------- EXPERIENCE
-\Needspace{10\baselineskip}\section{Work Experience}
+\Needspace{8\baselineskip}\section{Work Experience}
 \entry{Cisco Systems, Software Engineer}{Aug 2022 -- Sep 2024}{Identity Services Engine (ISE): enterprise network access control and policy platform}{India}
 \begin{itemize}
-  \item Designed and maintained the database layer (Hibernate/JPA over SQL) and Java REST CRUD APIs (Spring Boot) for
-        endpoint-identity records produced by a cloud-hosted ML clustering service that classifies network devices.
-  \item Root-caused 80+ critical production defects across ISE 3.3--3.5, including database-consistency anomalies and
-        race conditions in a large distributed system, turning ambiguous customer-reported failures into reproducible
-        test cases and fixes.
-  \item Worked with TAC (support), QA and product teams across geographies to triage customer issues, reproduce them
-        in-house, communicate status and root causes, and validate fixes before each release.
-  \item Integrated automated profiling-rule proposals from Cisco's ML engine into production policy workflows for
-        Cisco AI Endpoint Analytics (ISE 3.3), putting model output into a shipped enterprise product.
-  \item Worked in a full Agile/Scrum team (sprints, daily scrums, Jira) with a product manager; tested my features
-        with JUnit, Selenium and Postman.
+  \item Integrated automated profiling-rule proposals from Cisco's managed ML engine into production policy-enforcement
+        workflows for Cisco AI Endpoint Analytics (ISE 3.3), bringing ML output into a shipped enterprise product.
+  \item Designed and maintained Java REST CRUD APIs and the database layer for endpoint-identity records produced by a
+        cloud-hosted ML clustering service that classifies network devices, implementing features to agreed designs.
+  \item Root-caused 80+ critical production defects across ISE 3.3--3.5, including race conditions and database-consistency
+        anomalies in a large distributed system, turning ambiguous customer reports into reproducible test cases and fixes.
+  \item Worked with TAC (support), QA and product teams across geographies in an Agile/Scrum team: triaged customer
+        issues, explained root causes and trade-offs clearly, and validated fixes before each release.
 \end{itemize}
 
-\vspace{3pt}
-\entry{Epsilon Data Management, Analyst Intern}{Jun 2021 -- Aug 2021}{Data-driven marketing: customer data and segmentation}{}
-\begin{itemize}
-  \item Rebuilt a proprietary SAS customer-segmentation pipeline in Python, reconciling the output against the original
-        at every transformation stage so the segments matched exactly.
-  \item Cut processing time by 43\% and gave analysts auditable, reproducible logic in place of opaque SAS macros and manual Excel edits.
-\end{itemize}
-
-\vspace{3pt}
+\vspace{2pt}
 \entry{BITS Pilani, Teaching Assistant, Reinforcement Learning}{Aug 2021 -- Jan 2022}{}{}
 \begin{itemize}
-  \item Wrote weekly exercises and model answers, explained concepts in office hours and assisted in tutorials.
+  \item Guided students through the course: wrote weekly exercises and model answers (MDPs, policy gradients,
+        actor-critic), reviewed their work, ran office hours to unblock them and assisted in tutorials.
+\end{itemize}
+
+\vspace{2pt}
+\entry{Epsilon Data Management, Analyst Intern}{Jun 2021 -- Aug 2021}{Data-driven marketing: customer data and segmentation}{}
+\begin{itemize}
+  \item Rebuilt a proprietary SAS customer-segmentation pipeline in Python (pandas), reconciling output with the original
+        at every transformation stage; cut processing time by 43\% and gave analysts auditable, reproducible logic.
 \end{itemize}
 
 %% ---------------------------------------------------------------- PROJECTS
-\Needspace{10\baselineskip}\section{Data Projects}
-\entry{FRAG: Data Pipeline and Evaluation over a 260k-Item Product Catalogue (solo project)}{Dec 2025 -- Nov 2026}%
-  {Python, pandas, Parquet, PostgreSQL, SQLite, Qdrant, AWS S3}%
-  {\href{https://github.com/TheDansmod/fashion_mas}{github.com/TheDansmod/fashion\_mas}}
+\Needspace{8\baselineskip}\section{Projects}
+\entry{FRAG: Multimodal RAG and Agentic Recommender over a 260k-Item Catalogue (sole owner)}{Dec 2025 -- Nov 2026}%
+  {Python, LangGraph, Qdrant, PyTorch, FastMCP, Ollama, AWS Bedrock, Pydantic, PostgreSQL}%
+  {\href{https://github.com/TheDansmod/fashion_mas}{Code} \enspace|\enspace \href{https://d3in8j66ilpss8.cloudfront.net/}{Live Demo}}
 \begin{itemize}
-  \item \textbf{Cleaning and transformation:} converted a 14 GB raw HDF5 dataset into 260k product images and compressed
-        Parquet metadata tables, with parallel, re-runnable loads that skip records already processed.
-  \item \textbf{Validation and data quality:} automatic checks reject data whose schema does not match what the
-        application expects, and confirm that every product the system recommends actually exists in the search results.
-  \item \textbf{Querying and storage:} category-filtered search over the full catalogue; user conversation data stored
-        in PostgreSQL or SQLite behind one interface, chosen by configuration.
-  \item \textbf{Measuring and reporting:} built a benchmark of 60 test queries in 4 groups that logs every run (settings,
-        per-query status, scores): 8.41/10 with a 95\% bootstrap confidence interval of 7.95--8.81, 60/60 completed.
-        When I found an earlier headline score averaged only the 31 of 60 queries that completed, I withdrew it; scores
-        are now always reported together with the completion rate.
-  \item \textbf{Anomaly investigation:} traced repeated machine freezes to a cache silently growing to 14 GB of memory,
-        and fixed them with memory limits.
+  \item \textbf{Data pipeline:} converted the 14 GB Fashion-Gen HDF5 dataset into 260k images and compressed Parquet
+        metadata with parallel, idempotent, resumable jobs; a startup check rejects an index whose schema or vector size
+        does not match the configured embedding model.
+  \item \textbf{RAG:} embedded 260k product images and texts with a vision-language model (Marqo-FashionSigLIP locally, or
+        Amazon Nova Multimodal Embeddings) into Qdrant with category filters. Retrieval is a tool returning structured
+        results, served in-process or through a custom MCP server; a check confirms every product the agent recommends
+        was actually retrieved.
+  \item \textbf{Agentic workflow:} 8-node LangGraph pipeline (intent, vision, planning, tool-using recommender, critic,
+        explainer) with conditional routing; a critic sends structured corrections back for up to 3 retries; every LLM
+        call is constrained to a typed Pydantic schema; conversations are remembered per thread (Postgres or DynamoDB).
+  \item \textbf{Prompting and model choice:} the LLM is Qwen3.5-4B on a single 8 GB GPU or Claude/Nova on AWS Bedrock,
+        switched by one setting. Found that reasoning mode made small models return invalid structured output and that
+        an inference cache grew to 14 GB of RAM; fixed both with configuration and memory limits.
+  \item \textbf{Evaluation and monitoring:} LLM-as-a-judge harness over 60 curated queries in 4 groups scores visual
+        grounding, suitability and completeness: 8.41/10 (95\% bootstrap CI 7.95--8.81), 60/60 completed. Each run
+        records models, configuration and git commit. When I found an earlier score averaged only the 31 of 60 queries
+        that completed, I withdrew it; scores are now always reported with the completion rate. LangSmith tracing and
+        per-message token-cost tracking in production.
+  \item \textbf{Production engineering:} 190 offline tests with fake LLMs and services (94\% coverage), Ruff with every
+        rule enabled, GitHub Actions CI/CD, containerised services, and an AWS deployment as CloudFormation stacks with
+        Cognito sign-in, per-user usage caps and cost guards. Documented architecture and setup in the repository.
 \end{itemize}
 
-\vspace{3pt}
-\entry{Tabular Regression with XGBoost (re-implementing a published study)}{Nov 2026 -- present}%
+\vspace{2pt}
+\entry{Tabular Regression with XGBoost (re-implementing a published study, with a collaborator)}{Nov 2026 -- present}%
   {Python, pandas, XGBoost, SHAP}{}
 \begin{itemize}
-  \item With a collaborator, re-implementing a 2025 \emph{Nucl.\ Instrum.\ Methods B} paper that predicts nuclear cross-sections from tabular
-        features (mass, shell effects, separation energies, deformation) with XGBoost.
-  \item Split the data 80/10/10 by isotope so that the test score measures performance on unseen isotopes, not leakage
-        from seen ones; train with early stopping on validation error and explain the drivers with SHAP feature importance.
-        In progress: no final results yet.
+  \item Re-implementing a 2025 \emph{Nucl.\ Instrum.\ Methods B} paper that predicts nuclear cross-sections from engineered
+        tabular features (mass, shell effects, separation energies, deformation).
+  \item Split data 80/10/10 by isotope so the test score measures generalisation to unseen isotopes rather than leakage;
+        early stopping on validation error and SHAP for feature attribution. In progress: no final results yet.
 \end{itemize}
 
 %% ---------------------------------------------------------------- RESEARCH
-\Needspace{10\baselineskip}\section{Research (Statistical Analysis)}
-\entry{MSc Thesis: Learning Cause-and-Effect Structure from Data with Hidden Factors}{May 2025 -- Dec 2025}%
+\Needspace{8\baselineskip}\section{Research}
+\entry{MSc Thesis: Causal Discovery in the Presence of Latent Confounders}{May 2025 -- Dec 2025}%
   {Advisor: Dr.\ Anthony Constantinou, QMUL}%
-  {\href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis/blob/main/dissertation_report.pdf}{Dissertation (PDF)} \enspace|\enspace \href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis}{Code (GitHub)}}
+  {\href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis/blob/main/dissertation_report.pdf}{Paper} \enspace|\enspace \href{https://github.com/TheDansmod/qmul-msc-ai-code-master-thesis}{Code}}
 \begin{itemize}
-  \item Developed a statistical method that infers causal relationships between variables in tabular data even when
-        some influencing factors are unobserved, scoring candidate models with maximum likelihood and BIC.
-  \item \textbf{Experiment design and analysis:} compared four methods on generated datasets while varying sample size,
-        number of variables and density, averaging every setting over 5 runs and charting the trends in accuracy (SHD, F1)
-        and runtime.
-  \item \textbf{Real data:} on the Sachs protein-signalling dataset (853 samples), my method had the lowest error
-        (SHD 22 vs.\ 53), the highest F1 (0.58 vs.\ 0.47) and the shortest runtime (106 s vs.\ 250 s) against published
-        baselines. Spotted an anomaly (every method's output scored better than the true structure), attributed it to the
-        small sample size and reported it as a limitation.
-  \item Made the core estimator 2.7--54$\times$ faster than the reference implementation with Numba and precomputation.
+  \item Developed a statistical learning method that infers causal structure from tabular data with unobserved
+        confounders, recasting an NP-hard discrete search as continuous optimisation of a BIC (maximum-likelihood) score,
+        searched with PPO and CMA-ES.
+  \item Designed the experiments: compared against published baselines (\href{https://arxiv.org/abs/2010.06978}{DCD},
+        \href{https://proceedings.mlr.press/v52/ogarrio16.html}{GFCI}) while varying sample size, dimension and density.
+        On the real Sachs protein-signalling dataset (853 samples), my method had the lowest SHD (22 vs.\ 53), the highest
+        F1 (0.58 vs.\ 0.47) and the shortest runtime (106 s vs.\ 250 s); reported the small-sample limitations openly.
+  \item Sped up the core estimator 2.7--54$\times$ over the reference implementation with Numba JIT and precomputation.
 \end{itemize}
 
-\vspace{3pt}
-\entry{BE Thesis: Reinforcement Learning for Adaptive Video Streaming Quality}{Jan 2022 -- May 2022}%
-  {Advisor: Dr.\ Paresh Saxena, BITS Pilani}{\href{https://github.com/TheDansmod/improving-video-quality-experience-using-actor-critic/releases/download/docs/presentation_condensed.pdf}{Report (PDF)}}
+\vspace{2pt}
+\entry{BE Thesis: Actor-Critic Reinforcement Learning for Adaptive Bitrate Video Streaming}{Jan 2022 -- May 2022}%
+  {Advisor: Dr.\ Paresh Saxena, BITS Pilani}%
+  {\href{https://github.com/TheDansmod/improving-video-quality-experience-using-actor-critic/releases/download/docs/presentation_condensed.pdf}{Paper} \enspace|\enspace \href{https://github.com/TheDansmod/improving-video-quality-experience-using-actor-critic}{Code}}
 \begin{itemize}
-  \item Raised average peak Quality of Experience from 17.37 to 47.48 (averaged over 5 seeds) on network-throughput
-        time-series data; ran a controlled ablation of five changes and isolated the two that drove the improvement.
+  \item Raised average peak Quality of Experience from 17.37 to 47.48 (5 seeds) on network-throughput time-series data by
+        adding advantage normalisation and gradient clipping to PPO, beating the Pensieve A3C baseline's learning curve in
+        half the timesteps; a multi-seed ablation of five changes isolated the two that drove the gain.
 \end{itemize}
 
 %% ---------------------------------------------------------------- EDUCATION
-\Needspace{6\baselineskip}\section{Education}
-\entry{Queen Mary University of London, MSc Artificial Intelligence (Merit)}{Oct 2024 -- Mar 2026}{}{}
-Modules: Applied Statistics, Artificial Intelligence, Computational Creativity\par\vspace{3pt}
-\entry{BITS Pilani, BE Computer Science (First Division, CGPA 7.5/10)}{Aug 2018 -- Aug 2022}{}{}\vspace{3pt}
-\entry{Class XII: Arihant College of Arts, Commerce and Science, Camp, Pune -- 85.7\%}{2018}{}{}\vspace{3pt}
-\entry{Class X: Bishop's Co-Ed School, Kalyani Nagar, Pune -- 96.5\%}{2016}{}{}
+\Needspace{5\baselineskip}\section{Education}
+\entry{Queen Mary University of London, MSc Artificial Intelligence (Merit)}{Oct 2024 -- Mar 2026}{}{London, UK}
+Modules: Applied Statistics, Artificial Intelligence, Computational Creativity; research dissertation (above)\par\vspace{3pt}
+\entry{BITS Pilani, BE Computer Science (First Division)}{Aug 2018 -- Aug 2022}{}{India}
 
 \end{document}
